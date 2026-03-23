@@ -1,0 +1,156 @@
+﻿<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📚 كلمات للأطفال - رضا</title>
+<style>
+body {
+  font-family: "Cairo", sans-serif;
+  margin: 0;
+  background: #f2f2f2;
+  direction: rtl;
+  display: flex;
+  height: 100vh;
+}
+
+/* القائمة اليمنى */
+#wordList {
+  width: 35%;
+  background: #e3f2fd;
+  overflow-y: auto;
+  padding: 10px;
+  box-shadow: -2px 0 5px rgba(0,0,0,0.1);
+}
+.word {
+  background: white;
+  border-radius: 12px;
+  padding: 10px;
+  margin: 8px 0;
+  cursor: pointer;
+  text-align: center;
+  font-size: 1.3em;
+  transition: 0.3s;
+}
+.word:hover {
+  background: #bbdefb;
+}
+
+/* المربعات اليسرى */
+#infoBox {
+  position: fixed;
+  left: 0;
+  top: 60px;
+  width: 60%;
+  height: calc(100% - 60px);
+  display: flex;
+  flex-direction: column;
+  justify-content: start;
+  align-items: center;
+  gap: 10px;
+}
+
+.smallBox {
+  background: #fff;
+  border-radius: 10px;
+  padding: 10px 20px;
+  font-size: 1.6em;
+  font-weight: bold;
+  box-shadow: 0 0 5px rgba(0,0,0,0.1);
+  text-align: center;
+  min-width: 200px;
+}
+
+/* زر التبديل */
+#toggleLang {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  background: #4caf50;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-size: 1em;
+  cursor: pointer;
+}
+#toggleLang:hover {
+  background: #43a047;
+}
+</style>
+</head>
+<body>
+
+<button id="toggleLang">عرض الكلمات بالعربية</button>
+
+<div id="wordList"></div>
+
+<div id="infoBox">
+  <div id="wordBox" class="smallBox">---</div>
+  <div id="meaningBox" class="smallBox">---</div>
+  <div id="transBox" class="smallBox">---</div>
+  <div id="arabicPronBox" class="smallBox">---</div>
+</div>
+
+<script>
+const words = [
+  { en: "apple", ar: "تفاحة", tr: "/ˈæp.əl/", arPron: "أَبل", sound: "1.mp3" },
+  { en: "book", ar: "كتاب", tr: "/bʊk/", arPron: "بُك", sound: "2.mp3" },
+  { en: "school", ar: "مدرسة", tr: "/skuːl/", arPron: "سكول", sound: "3.mp3" },
+  { en: "teacher", ar: "معلم", tr: "/ˈtiː.tʃə(r)/", arPron: "تِيتشر", sound: "4.mp3" },
+  { en: "friend", ar: "صديق", tr: "/frend/", arPron: "فريند", sound: "5.mp3" },
+  { en: "water", ar: "ماء", tr: "/ˈwɔː.tə(r)/", arPron: "ووتر", sound: "6.mp3" },
+  { en: "house", ar: "منزل", tr: "/haʊs/", arPron: "هاوس", sound: "7.mp3" },
+  { en: "happy", ar: "سعيد", tr: "/ˈhæp.i/", arPron: "هابي", sound: "8.mp3" },
+  { en: "time", ar: "وقت", tr: "/taɪm/", arPron: "تايم", sound: "9.mp3" },
+  { en: "good", ar: "جيد", tr: "/ɡʊd/", arPron: "جود", sound: "10.mp3" }
+];
+
+let showArabic = false;
+const list = document.getElementById("wordList");
+const wordBox = document.getElementById("wordBox");
+const meaningBox = document.getElementById("meaningBox");
+const transBox = document.getElementById("transBox");
+const arabicPronBox = document.getElementById("arabicPronBox");
+const toggleLang = document.getElementById("toggleLang");
+
+function renderList() {
+  list.innerHTML = "";
+  words.forEach((w, i) => {
+    const div = document.createElement("div");
+    div.className = "word";
+    div.textContent = showArabic ? w.ar : w.en;
+    div.onclick = () => showWord(i);
+    list.appendChild(div);
+  });
+}
+
+function showWord(i) {
+  const w = words[i];
+
+  if (showArabic) {
+    wordBox.textContent = w.en; // الكلمة الإنجليزية
+    meaningBox.textContent = w.ar; // المعنى
+  } else {
+    wordBox.textContent = w.en; // الكلمة الإنجليزية
+    meaningBox.textContent = w.ar; // المعنى
+  }
+
+  transBox.textContent = w.tr; // الترنسكريبشن البريطاني IPA
+  arabicPronBox.textContent = w.arPron; // النطق المبسط بالعربية
+
+  const audio = new Audio("الأصوات/" + w.sound);
+  audio.play();
+}
+
+toggleLang.onclick = () => {
+  showArabic = !showArabic;
+  toggleLang.textContent = showArabic ? "عرض الكلمات بالإنجليزية" : "عرض الكلمات بالعربية";
+  renderList();
+};
+
+renderList();
+</script>
+
+</body>
+</html>
